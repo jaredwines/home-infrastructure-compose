@@ -1,4 +1,4 @@
-# Offline-only Ansible CLI; no credentials or network access.
+# Offline version check and on-demand PVE CLI using the standard bridge.
 services:
   ansible:
     image: ghcr.io/ansible-community/community-ee-minimal@sha256:38cc13b57bd251b48290cd00354d62bb1a54cc15e8b91f060973445bc7c75821
@@ -20,6 +20,48 @@ services:
       - type: bind
         source: /srv/rotom/appdata/platform/ansible/passwd
         target: /etc/passwd
+        read_only: true
+        bind:
+          create_host_path: false
+    command: ["ansible", "--version"]
+  ansible-pve:
+    image: ghcr.io/ansible-community/community-ee-minimal@sha256:38cc13b57bd251b48290cd00354d62bb1a54cc15e8b91f060973445bc7c75821
+    platform: linux/amd64
+    profiles: [tools]
+    user: "1100:1100"
+    network_mode: bridge
+    read_only: true
+    environment:
+      HOME: /tmp
+      ANSIBLE_LOCAL_TEMP: /tmp/ansible-local
+      ANSIBLE_HOST_KEY_CHECKING: "True"
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=128m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - type: bind
+        source: /srv/rotom/appdata/platform/ansible/passwd
+        target: /etc/passwd
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/secrets/platform/ansible/id_ed25519_ansible_rotom_to_ansible_pve
+        target: /run/ansible/pve-key
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/ansible/pve-known-hosts
+        target: /run/ansible/known_hosts
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/ai/projects/home-infrastructure-automation/playbooks/collect-system-information.yml
+        target: /work/collect-system-information.yml
         read_only: true
         bind:
           create_host_path: false
