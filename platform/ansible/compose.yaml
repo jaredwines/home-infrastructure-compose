@@ -60,6 +60,12 @@ services:
         bind:
           create_host_path: false
       - type: bind
+        source: /srv/rotom/appdata/platform/ansible/pve-ssh-config
+        target: /run/ansible/ssh_config
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
         source: /home/ai/projects/home-infrastructure-automation/playbooks/collect-system-information.yml
         target: /work/collect-system-information.yml
         read_only: true
