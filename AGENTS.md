@@ -1,11 +1,11 @@
 # Home Infrastructure Compose (HIC)
 
-This branch is a proposal for a host-separated source tree. It is not the active deployment checkout.
+This branch proposes a host-separated source tree. The active Rotom deployment tree remains `/srv/rotom/stacks` and is governed by RS.
 
-The live Rotom tree remains at `/srv/rotom/stacks` and is governed by RS. The current manual review checkout for this PR is `/home/jared/home-infrastructure-compose`; RS recorded it as `jared`-owned, mode `0700`, and unreadable by the Ansible container UID `1100`. Preserve its staged review work. It is not HIA's runtime source.
+HIC `main` at `a913709e938d21156cd0232d06f5b9fc8b8d1f16` added the current Caddy JSON configuration and updated its Compose definition. This branch carries both current files beneath `hosts/rotom/platform/caddy/`; the Caddy JSON is a non-secret deployment input mapped to the existing `/srv/rotom/stacks/platform/caddy/caddy.json` path. The remaining source paths map to their existing domain and stack destinations. PVE, Gateway, NAS, and Steam Deck directories are placeholders and have no deployment destinations.
 
-A separate runtime source checkout is only proposed at `/srv/rotom/hic-source`. It does not exist and must not be treated as active. The source ref, retrieval and refresh method, ownership, and exact read-only container mount remain for RS review.
+The manual review checkout at `/home/jared/home-infrastructure-compose` remains separate; preserve its staged review work. Rotom's runtime source checkout exists at `/srv/rotom/hic-source`, owned by `ansible:ansible` mode `0700`, and is pinned to the earlier trial revision `5fe06b4250e09b0c029953b570f99da1c3f8d29b`. It is clean and is not automatically refreshed. That checkout is not the active CLI service mount and will not follow this draft branch's newer reconciliation commit automatically.
 
-HIA PR #3 is an open draft for staging one allowlisted HIC unit into a separate staging mount. It does not write to `/srv/rotom/stacks`, use a Docker socket, or start or recreate containers. The current CLI and Semaphore services do not mount HIC or staging paths and do not expose the proposed playbook. Its host-side install helper, ownership preservation, Compose validation, and rollback are not implemented.
+HIA PR #3 remains an open draft for one-unit Ansible staging and a manually invoked host installer. The stage root and root-owned helper are installed on Rotom and the Homebridge path completed one source-identical install/rollback trial. The other mapped files have not been applied. The active CLI and Semaphore Compose services still lack the persistent HIC, stage, playbook, and manifest mounts. No Docker socket, new service identity, broad permission, or service lifecycle capability is added.
 
-Do not merge this branch into `main`, pull it into `/srv/rotom/stacks`, or use it to apply configuration until RS reviews and authorizes the complete source and destination workflow. HIC files are intended configuration only; follow RS for Rotom and the applicable support project for every other host.
+Keep this PR draft. Do not merge it into `main`, pull it into `/srv/rotom/stacks`, or apply configuration from the draft without a current RS review and separate authorization for the exact unit. Follow RS for Rotom and the applicable support project for every other host.

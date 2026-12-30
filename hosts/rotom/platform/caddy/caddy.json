@@ -1,0 +1,1135 @@
+{
+  "admin": {
+    "listen": "127.0.0.1:2019"
+  },
+  "apps": {
+    "http": {
+      "servers": {
+        "caddyui_http": {
+          "listen": [
+            ":80"
+          ],
+          "routes": [
+            {
+              "handle": [
+                {
+                  "handler": "static_response",
+                  "headers": {
+                    "Location": [
+                      "https://{http.request.host}{http.request.uri}"
+                    ]
+                  },
+                  "status_code": 308
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "jaredwines.com",
+                    "secrets.rotom.casa",
+                    "home-assistant.rotom.casa",
+                    "command-center.rotom.casa",
+                    "audiobookshelf.rotom.casa",
+                    "qbittorrent.rotom.casa",
+                    "homebridge.rotom.casa",
+                    "paperless.rotom.casa",
+                    "jellyfin.rotom.casa",
+                    "prowlarr.rotom.casa",
+                    "support.rotom.casa",
+                    "alohamillworks.com",
+                    "arcane.rotom.casa",
+                    "radarr.rotom.casa",
+                    "sonarr.rotom.casa",
+                    "cloud.rotom.casa",
+                    "files.rotom.casa",
+                    "seerr.rotom.casa",
+                    "caddy.rotom.casa",
+                    "romm.rotom.casa",
+                    "pve.rotom.casa",
+                    "rotom.casa",
+                    "ansible.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "error",
+                  "status_code": 404
+                }
+              ],
+              "terminal": true
+            }
+          ]
+        },
+        "srv0": {
+          "automatic_https": {
+            "disable_redirects": true,
+            "skip_certificates": [
+              "paperless.rotom.casa",
+              "jellyfin.rotom.casa",
+              "sonarr.rotom.casa",
+              "secrets.rotom.casa",
+              "command-center.rotom.casa",
+              "prowlarr.rotom.casa",
+              "support.rotom.casa",
+              "seerr.rotom.casa",
+              "caddy.rotom.casa",
+              "radarr.rotom.casa",
+              "files.rotom.casa",
+              "romm.rotom.casa",
+              "arcane.rotom.casa",
+              "cloud.rotom.casa",
+              "home-assistant.rotom.casa",
+              "audiobookshelf.rotom.casa",
+              "qbittorrent.rotom.casa",
+              "homebridge.rotom.casa",
+              "pve.rotom.casa"
+            ]
+          },
+          "errors": {
+            "routes": [
+              {
+                "handle": [
+                  {
+                    "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>404 Not found</title>\n<style>\n  :root { color-scheme: light dark; }\n  html, body { margin: 0; padding: 0; height: 100%; }\n  body {\n    font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\n    background: #f7f7f8;\n    color: #1f2937;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    min-height: 100vh;\n  }\n  .card {\n    max-width: 520px;\n    margin: 2rem;\n    padding: 2.5rem 2rem;\n    background: #ffffff;\n    border: 1px solid #e5e7eb;\n    border-radius: 16px;\n    box-shadow: 0 1px 3px rgba(0,0,0,0.05);\n    text-align: center;\n  }\n  .code {\n    font-size: 0.8rem;\n    font-weight: 600;\n    letter-spacing: 0.1em;\n    text-transform: uppercase;\n    color: #6b7280;\n    margin-bottom: 0.75rem;\n  }\n  h1 {\n    margin: 0 0 0.75rem;\n    font-size: 1.75rem;\n    font-weight: 600;\n    color: #111827;\n  }\n  p {\n    margin: 0 0 1.25rem;\n    font-size: 0.95rem;\n    line-height: 1.55;\n    color: #4b5563;\n  }\n  .meta {\n    margin-top: 1.5rem;\n    padding-top: 1.25rem;\n    border-top: 1px solid #f3f4f6;\n    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n    font-size: 0.75rem;\n    color: #9ca3af;\n    display: grid;\n    gap: 0.25rem;\n  }\n  .meta span { word-break: break-all; }\n  @media (prefers-color-scheme: dark) {\n    body { background: #0f172a; color: #e5e7eb; }\n    .card { background: #1e293b; border-color: #334155; }\n    h1 { color: #f1f5f9; }\n    p { color: #cbd5e1; }\n    .code { color: #94a3b8; }\n    .meta { border-top-color: #334155; color: #64748b; }\n  }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <div class=\"code\">Error 404</div>\n    <h1>Not found</h1>\n    <p>The page you were looking for does not exist on this server. Check the URL for typos, or go back to the previous page.</p>\n    <div class=\"meta\">\n      <span>Error ID: {http.error.id}</span>\n      <span>Time: {time.now.http}</span>\n    </div>\n  </div>\n</body>\n</html>",
+                    "handler": "static_response",
+                    "headers": {
+                      "Cache-Control": [
+                        "no-store"
+                      ],
+                      "Content-Type": [
+                        "text/html; charset=utf-8"
+                      ]
+                    },
+                    "status_code": "404"
+                  }
+                ],
+                "match": [
+                  {
+                    "expression": "{http.error.status_code} == 404"
+                  }
+                ]
+              },
+              {
+                "handle": [
+                  {
+                    "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>502 Bad gateway</title>\n<style>\n  :root { color-scheme: light dark; }\n  html, body { margin: 0; padding: 0; height: 100%; }\n  body {\n    font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\n    background: #f7f7f8;\n    color: #1f2937;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    min-height: 100vh;\n  }\n  .card {\n    max-width: 520px;\n    margin: 2rem;\n    padding: 2.5rem 2rem;\n    background: #ffffff;\n    border: 1px solid #e5e7eb;\n    border-radius: 16px;\n    box-shadow: 0 1px 3px rgba(0,0,0,0.05);\n    text-align: center;\n  }\n  .code {\n    font-size: 0.8rem;\n    font-weight: 600;\n    letter-spacing: 0.1em;\n    text-transform: uppercase;\n    color: #6b7280;\n    margin-bottom: 0.75rem;\n  }\n  h1 {\n    margin: 0 0 0.75rem;\n    font-size: 1.75rem;\n    font-weight: 600;\n    color: #111827;\n  }\n  p {\n    margin: 0 0 1.25rem;\n    font-size: 0.95rem;\n    line-height: 1.55;\n    color: #4b5563;\n  }\n  .meta {\n    margin-top: 1.5rem;\n    padding-top: 1.25rem;\n    border-top: 1px solid #f3f4f6;\n    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n    font-size: 0.75rem;\n    color: #9ca3af;\n    display: grid;\n    gap: 0.25rem;\n  }\n  .meta span { word-break: break-all; }\n  @media (prefers-color-scheme: dark) {\n    body { background: #0f172a; color: #e5e7eb; }\n    .card { background: #1e293b; border-color: #334155; }\n    h1 { color: #f1f5f9; }\n    p { color: #cbd5e1; }\n    .code { color: #94a3b8; }\n    .meta { border-top-color: #334155; color: #64748b; }\n  }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <div class=\"code\">Error 502</div>\n    <h1>Bad gateway</h1>\n    <p>The server is running, but the application behind it is not responding correctly. This usually means the app crashed or is still starting up.</p>\n    <div class=\"meta\">\n      <span>Error ID: {http.error.id}</span>\n      <span>Time: {time.now.http}</span>\n    </div>\n  </div>\n</body>\n</html>",
+                    "handler": "static_response",
+                    "headers": {
+                      "Cache-Control": [
+                        "no-store"
+                      ],
+                      "Content-Type": [
+                        "text/html; charset=utf-8"
+                      ]
+                    },
+                    "status_code": "502"
+                  }
+                ],
+                "match": [
+                  {
+                    "expression": "{http.error.status_code} == 502"
+                  }
+                ]
+              },
+              {
+                "handle": [
+                  {
+                    "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>503 Service unavailable</title>\n<style>\n  :root { color-scheme: light dark; }\n  html, body { margin: 0; padding: 0; height: 100%; }\n  body {\n    font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\n    background: #f7f7f8;\n    color: #1f2937;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    min-height: 100vh;\n  }\n  .card {\n    max-width: 520px;\n    margin: 2rem;\n    padding: 2.5rem 2rem;\n    background: #ffffff;\n    border: 1px solid #e5e7eb;\n    border-radius: 16px;\n    box-shadow: 0 1px 3px rgba(0,0,0,0.05);\n    text-align: center;\n  }\n  .code {\n    font-size: 0.8rem;\n    font-weight: 600;\n    letter-spacing: 0.1em;\n    text-transform: uppercase;\n    color: #6b7280;\n    margin-bottom: 0.75rem;\n  }\n  h1 {\n    margin: 0 0 0.75rem;\n    font-size: 1.75rem;\n    font-weight: 600;\n    color: #111827;\n  }\n  p {\n    margin: 0 0 1.25rem;\n    font-size: 0.95rem;\n    line-height: 1.55;\n    color: #4b5563;\n  }\n  .meta {\n    margin-top: 1.5rem;\n    padding-top: 1.25rem;\n    border-top: 1px solid #f3f4f6;\n    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n    font-size: 0.75rem;\n    color: #9ca3af;\n    display: grid;\n    gap: 0.25rem;\n  }\n  .meta span { word-break: break-all; }\n  @media (prefers-color-scheme: dark) {\n    body { background: #0f172a; color: #e5e7eb; }\n    .card { background: #1e293b; border-color: #334155; }\n    h1 { color: #f1f5f9; }\n    p { color: #cbd5e1; }\n    .code { color: #94a3b8; }\n    .meta { border-top-color: #334155; color: #64748b; }\n  }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <div class=\"code\">Error 503</div>\n    <h1>Service unavailable</h1>\n    <p>The server is temporarily unable to handle your request. The application may be overloaded, restarting, or undergoing maintenance. Please try again in a minute.</p>\n    <div class=\"meta\">\n      <span>Error ID: {http.error.id}</span>\n      <span>Time: {time.now.http}</span>\n    </div>\n  </div>\n</body>\n</html>",
+                    "handler": "static_response",
+                    "headers": {
+                      "Cache-Control": [
+                        "no-store"
+                      ],
+                      "Content-Type": [
+                        "text/html; charset=utf-8"
+                      ]
+                    },
+                    "status_code": "503"
+                  }
+                ],
+                "match": [
+                  {
+                    "expression": "{http.error.status_code} == 503"
+                  }
+                ]
+              },
+              {
+                "handle": [
+                  {
+                    "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>504 Gateway timeout</title>\n<style>\n  :root { color-scheme: light dark; }\n  html, body { margin: 0; padding: 0; height: 100%; }\n  body {\n    font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\n    background: #f7f7f8;\n    color: #1f2937;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    min-height: 100vh;\n  }\n  .card {\n    max-width: 520px;\n    margin: 2rem;\n    padding: 2.5rem 2rem;\n    background: #ffffff;\n    border: 1px solid #e5e7eb;\n    border-radius: 16px;\n    box-shadow: 0 1px 3px rgba(0,0,0,0.05);\n    text-align: center;\n  }\n  .code {\n    font-size: 0.8rem;\n    font-weight: 600;\n    letter-spacing: 0.1em;\n    text-transform: uppercase;\n    color: #6b7280;\n    margin-bottom: 0.75rem;\n  }\n  h1 {\n    margin: 0 0 0.75rem;\n    font-size: 1.75rem;\n    font-weight: 600;\n    color: #111827;\n  }\n  p {\n    margin: 0 0 1.25rem;\n    font-size: 0.95rem;\n    line-height: 1.55;\n    color: #4b5563;\n  }\n  .meta {\n    margin-top: 1.5rem;\n    padding-top: 1.25rem;\n    border-top: 1px solid #f3f4f6;\n    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n    font-size: 0.75rem;\n    color: #9ca3af;\n    display: grid;\n    gap: 0.25rem;\n  }\n  .meta span { word-break: break-all; }\n  @media (prefers-color-scheme: dark) {\n    body { background: #0f172a; color: #e5e7eb; }\n    .card { background: #1e293b; border-color: #334155; }\n    h1 { color: #f1f5f9; }\n    p { color: #cbd5e1; }\n    .code { color: #94a3b8; }\n    .meta { border-top-color: #334155; color: #64748b; }\n  }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <div class=\"code\">Error 504</div>\n    <h1>Gateway timeout</h1>\n    <p>The server is running but the application behind it did not respond in time. This usually means the app is very slow or stuck processing something else.</p>\n    <div class=\"meta\">\n      <span>Error ID: {http.error.id}</span>\n      <span>Time: {time.now.http}</span>\n    </div>\n  </div>\n</body>\n</html>",
+                    "handler": "static_response",
+                    "headers": {
+                      "Cache-Control": [
+                        "no-store"
+                      ],
+                      "Content-Type": [
+                        "text/html; charset=utf-8"
+                      ]
+                    },
+                    "status_code": "504"
+                  }
+                ],
+                "match": [
+                  {
+                    "expression": "{http.error.status_code} == 504"
+                  }
+                ]
+              }
+            ]
+          },
+          "listen": [
+            ":443"
+          ],
+          "routes": [
+            {
+              "handle": [
+                {
+                  "handler": "reverse_proxy",
+                  "upstreams": [
+                    {
+                      "dial": "127.0.0.1:7777"
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "jaredwines.com"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "reverse_proxy",
+                  "upstreams": [
+                    {
+                      "dial": "127.0.0.1:8871"
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "secrets.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:8123"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "home-assistant.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "body": "403 Forbidden\n",
+                          "handler": "static_response",
+                          "headers": {
+                            "Content-Type": [
+                              "text/plain; charset=utf-8"
+                            ]
+                          },
+                          "status_code": 403
+                        }
+                      ],
+                      "match": [
+                        {
+                          "path": [
+                            "/.env*",
+                            "/wp-admin*",
+                            "/wp-login*",
+                            "/phpmyadmin*",
+                            "/.git/*",
+                            "/xmlrpc.php"
+                          ]
+                        }
+                      ],
+                      "terminal": true
+                    }
+                  ]
+                },
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "group": "group2",
+                      "handle": [
+                        {
+                          "handler": "subroute",
+                          "routes": [
+                            {
+                              "handle": [
+                                {
+                                  "flush_interval": -1,
+                                  "handler": "reverse_proxy",
+                                  "upstreams": [
+                                    {
+                                      "dial": "127.0.0.1:8790"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "match": [
+                        {
+                          "path": [
+                            "/api/events*"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "group": "group2",
+                      "handle": [
+                        {
+                          "handler": "subroute",
+                          "routes": [
+                            {
+                              "handle": [
+                                {
+                                  "handler": "reverse_proxy",
+                                  "upstreams": [
+                                    {
+                                      "dial": "127.0.0.1:8790"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "command-center.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "flush_interval": -1,
+                          "handler": "reverse_proxy",
+                          "transport": {
+                            "protocol": "http",
+                            "read_timeout": 3600000000000,
+                            "response_header_timeout": 3600000000000,
+                            "write_timeout": 3600000000000
+                          },
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:13378"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "audiobookshelf.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:8080"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "qbittorrent.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:8581"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "homebridge.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:8000"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "paperless.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:8096"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "jellyfin.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:9696"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "prowlarr.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "body": "403 Forbidden\n",
+                          "handler": "static_response",
+                          "headers": {
+                            "Content-Type": [
+                              "text/plain; charset=utf-8"
+                            ]
+                          },
+                          "status_code": 403
+                        }
+                      ],
+                      "match": [
+                        {
+                          "path": [
+                            "/.env*",
+                            "/wp-admin*",
+                            "/wp-login*",
+                            "/phpmyadmin*",
+                            "/.git/*",
+                            "/xmlrpc.php"
+                          ]
+                        }
+                      ],
+                      "terminal": true
+                    }
+                  ]
+                },
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:8082"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "support.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:7778"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "alohamillworks.com"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:3552"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "arcane.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:7878"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "radarr.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:8989"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "sonarr.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "flush_interval": -1,
+                          "handler": "reverse_proxy",
+                          "transport": {
+                            "protocol": "http",
+                            "read_timeout": 3600000000000,
+                            "response_header_timeout": 3600000000000,
+                            "write_timeout": 3600000000000
+                          },
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:8800"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "cloud.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:8010"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "files.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:5055"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "seerr.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:19081"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "caddy.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "subroute",
+                          "routes": [
+                            {
+                              "handle": [
+                                {
+                                  "handler": "static_response",
+                                  "status_code": 404
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "match": [
+                        {
+                          "path": [
+                            "/library/*"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "handle": [
+                        {
+                          "handle_response": [
+                            {
+                              "match": {
+                                "headers": {
+                                  "X-Accel-Redirect": [
+                                    "*"
+                                  ]
+                                }
+                              },
+                              "routes": [
+                                {
+                                  "handle": [
+                                    {
+                                      "handler": "vars",
+                                      "root": "/mnt/nas-libraries/library/games"
+                                    },
+                                    {
+                                      "handler": "subroute",
+                                      "routes": [
+                                        {
+                                          "group": "group1",
+                                          "handle": [
+                                            {
+                                              "handler": "rewrite",
+                                              "uri": "{http.reverse_proxy.header.X-Accel-Redirect}"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "handle": [
+                                            {
+                                              "handler": "rewrite",
+                                              "strip_path_prefix": "/library"
+                                            },
+                                            {
+                                              "handler": "rewrite",
+                                              "method": "GET"
+                                            },
+                                            {
+                                              "handler": "file_server",
+                                              "hide": [
+                                                "./Caddyfile"
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "127.0.0.1:8081"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "romm.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "transport": {
+                            "protocol": "http",
+                            "tls": {
+                              "insecure_skip_verify": true
+                            }
+                          },
+                          "upstreams": [
+                            {
+                              "dial": "192.168.1.68:8006"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "pve.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "subroute",
+                  "routes": [
+                    {
+                      "handle": [
+                        {
+                          "handler": "reverse_proxy",
+                          "upstreams": [
+                            {
+                              "dial": "192.168.1.69:3001"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "reverse_proxy",
+                  "upstreams": [
+                    {
+                      "dial": "127.0.0.1:3005"
+                    }
+                  ]
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "ansible.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "error",
+                  "status_code": 404
+                }
+              ],
+              "match": [
+                {
+                  "host": [
+                    "rotom.casa",
+                    "*.rotom.casa"
+                  ]
+                }
+              ],
+              "terminal": true
+            },
+            {
+              "handle": [
+                {
+                  "handler": "error",
+                  "status_code": 404
+                }
+              ],
+              "terminal": true
+            }
+          ]
+        }
+      }
+    },
+    "tls": {
+      "automation": {
+        "policies": [
+          {
+            "issuers": [
+              {
+                "challenges": {
+                  "dns": {
+                    "provider": {
+                      "api_token": "{env.CF_API_TOKEN}",
+                      "name": "cloudflare"
+                    }
+                  }
+                },
+                "module": "acme"
+              }
+            ],
+            "subjects": [
+              "rotom.casa",
+              "*.rotom.casa"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "logging": {
+    "logs": {
+      "caddyui_certificate_events": {
+        "encoder": {
+          "fields": {
+            "caddyui_server_id": 1,
+            "caddyui_server_name": "Primary",
+            "caddyui_stream": "certificates"
+          },
+          "format": "append",
+          "wrap": {
+            "format": "json"
+          }
+        },
+        "include": [
+          "events"
+        ],
+        "level": "DEBUG",
+        "writer": {
+          "address": "caddyui:9019",
+          "dial_timeout": "5s",
+          "output": "net",
+          "soft_start": true
+        }
+      },
+      "caddyui_certificates": {
+        "encoder": {
+          "fields": {
+            "caddyui_server_id": 1,
+            "caddyui_server_name": "Primary",
+            "caddyui_stream": "certificates"
+          },
+          "format": "append",
+          "wrap": {
+            "format": "json"
+          }
+        },
+        "include": [
+          "tls"
+        ],
+        "level": "INFO",
+        "writer": {
+          "address": "caddyui:9019",
+          "dial_timeout": "5s",
+          "output": "net",
+          "soft_start": true
+        }
+      }
+    }
+  }
+}
