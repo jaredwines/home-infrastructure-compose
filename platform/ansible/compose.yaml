@@ -226,8 +226,8 @@ services:
       SEMAPHORE_DB_DIALECT: sqlite
       SEMAPHORE_DB_PATH: /var/lib/semaphore
       SEMAPHORE_TMP_PATH: /tmp/semaphore
-      SEMAPHORE_TOTP_ENABLED: "true"
-      SEMAPHORE_TOTP_ALLOW_RECOVERY: "true"
+      SEMAPHORE_TOTP_ENABLED: "false"
+      SEMAPHORE_TOTP_ALLOW_RECOVERY: "false"
       TZ: America/Los_Angeles
     tmpfs:
       - /tmp:rw,nosuid,nodev,noexec,size=512m
