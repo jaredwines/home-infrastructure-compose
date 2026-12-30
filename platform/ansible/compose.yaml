@@ -1,4 +1,4 @@
-# Offline version check and on-demand PVE CLI using the standard bridge.
+# On-demand Ansible CLI checks and the persistent Semaphore UI.
 services:
   ansible:
     image: ghcr.io/ansible-community/community-ee-minimal@sha256:38cc13b57bd251b48290cd00354d62bb1a54cc15e8b91f060973445bc7c75821
@@ -207,3 +207,83 @@ services:
         bind:
           create_host_path: false
     command: ["ansible", "--version"]
+
+  semaphore:
+    image: semaphoreui/semaphore@sha256:354676eb4ccf7e0cf136a68bbe59d1bce1dce63d286af84cb212177eecb6e33e
+    platform: linux/amd64
+    restart: unless-stopped
+    user: "1100:1100"
+    group_add: ["5002"]
+    network_mode: bridge
+    dns: [192.168.1.1]
+    ports: ["127.0.0.1:3005:3000"]
+    read_only: true
+    environment:
+      HOME: /tmp
+      ANSIBLE_CONFIG: /work/ansible.cfg
+      ANSIBLE_LOCAL_TEMP: /tmp/ansible-local
+      ANSIBLE_HOST_KEY_CHECKING: "True"
+      SEMAPHORE_DB_DIALECT: sqlite
+      SEMAPHORE_DB_PATH: /var/lib/semaphore
+      SEMAPHORE_TMP_PATH: /tmp/semaphore
+      SEMAPHORE_TOTP_ENABLED: "true"
+      SEMAPHORE_TOTP_ALLOW_RECOVERY: "true"
+      TZ: America/Los_Angeles
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=512m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - type: bind
+        source: /srv/rotom/appdata/platform/ansible/semaphore
+        target: /var/lib/semaphore
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/secrets/platform/ansible/semaphore-config
+        target: /etc/semaphore
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/ansible/passwd
+        target: /etc/passwd
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/ai/projects/home-infrastructure-automation/ansible.cfg
+        target: /work/ansible.cfg
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/ansible/semaphore-ssh-config
+        target: /run/ansible/ssh_config
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/ansible/semaphore-known-hosts
+        target: /run/ansible/known_hosts
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/secrets/platform/ansible/id_ed25519_ansible_rotom_to_ansible_gateway
+        target: /run/ansible/gateway-key
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/secrets/platform/ansible/id_ed25519_ansible_rotom_to_ansible_nas
+        target: /run/ansible/nas-key
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/secrets/platform/ansible/id_ed25519_ansible_rotom_to_ansible_pve
+        target: /run/ansible/pve-key
+        read_only: true
+        bind:
+          create_host_path: false
