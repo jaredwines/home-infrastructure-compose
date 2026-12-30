@@ -12,6 +12,18 @@ services:
         bind:
           create_host_path: false
       - type: bind
+        source: /srv/rotom/stacks/platform/caddy/caddy.json
+        target: /etc/caddy/caddy.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/secrets/platform/cloudflare_api_token.txt
+        target: /run/secrets/cloudflare_api_token
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
         source: /srv/rotom/appdata/platform/caddy/data
         target: /data
         bind:
@@ -31,12 +43,9 @@ services:
       - /bin/sh
       - -c
       - |
-        mkdir -p /config/caddy
-        if [ -s /config/caddy/autosave.json ]; then
-          exec caddy run --resume
-        else
-          exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
-        fi
+        set -eu
+        export CF_API_TOKEN="$$(cat /run/secrets/cloudflare_api_token)"
+        exec caddy run --config /etc/caddy/caddy.json
 
   caddyui:
     image: applegater/caddyui:v2.71.0
@@ -53,7 +62,7 @@ services:
       CADDY_ADMIN_URL: http://127.0.0.1:2019
       CADDYUI_CADDY_DIAL_HOST: 192.168.1.69
       CADDYUI_INGEST_LISTEN: 127.0.0.1:19019
-      CADDYUI_SYNC_ON_START: "1"
+      CADDYUI_SYNC_ON_START: "0"
       CADDYFILE_PATH: /etc/caddy/Caddyfile
       TZ: America/Los_Angeles
     volumes:
