@@ -4,13 +4,13 @@ HIC stores versioned, non-secret Docker Compose application configuration. HIC i
 
 ## Proposal status and deployment boundary
 
-This branch proposes a host-separated source layout. The proposal is not active in the Rotom Ansible CLI.
+This branch still proposes the host-separated source layout. HIC `main` at `afae761a5c77ecf773f16d75834e612009bc2a31` now includes the on-demand `tools` profile for one-unit HIC staging. The candidate `hosts/rotom/platform/ansible/compose.yaml` matches that live RC file. The profile stages files only; it has no managed target, Docker socket, or container lifecycle task. Only `platform/ansible/compose.yaml` has been installed from this draft. The host-separated full-tree layout remains a draft.
 
-The current operational checkout remains at `/srv/rotom/stacks`. Its tracked stack paths are live deployment paths and must stay in place. Do not pull this branch into that checkout or merge it into `main` until RS documents and reviews a separate source checkout, exact path mapping, authorized writer, validation, and rollback.
+The current operational checkout is `/srv/rotom/stacks`, at HIC `main` `afae761a5c77ecf773f16d75834e612009bc2a31`. Its tracked stack paths are live deployment paths and must stay in place. Follow RS's reviewed RC workflow for live changes. This PR branch now includes the current `main` commit as an ancestor and remains open/draft.
 
 The current manual review checkout for this draft is `/home/jared/home-infrastructure-compose`. RS's 2026-12-29 access check recorded it as `jared`-owned, mode `0700`, and unreadable by the Ansible container UID `1100`; preserve its staged review work and do not use it as HIA's runtime source.
 
-A separate read-only runtime source checkout exists at `/srv/rotom/hic-source`, owned by `ansible:ansible` mode `0700`. It is clean at the earlier trial revision `5fe06b4250e09b0c029953b570f99da1c3f8d29b`, has the canonical HTTPS origin, and is not automatically refreshed. The active CLI service does not mount it. A one-off network-isolated run staged Homebridge from that revision; only that unit was trial-installed and rolled back. The checkout does not automatically follow this newer draft branch head.
+The read-only runtime source checkout is `/srv/rotom/hic-source`, owned by `ansible:ansible` mode `0700`. It is clean at HIC source revision `1944f6277c355fb44ab61772a5fc92d86cb0d999`, has the canonical HTTPS origin, and is not automatically refreshed. The source revision is the exact revision recorded by the installed 28-file allowlist and the staged `platform/ansible` bundle.
 
 ## Proposed source layout
 
@@ -61,6 +61,6 @@ Record the source commit and destination state before applying a reviewed change
 
 ## Relationship to HIA and RS
 
-HIA's `deploy-compose.yml` on `main` remains fail-closed. HIA PR #3 is an open draft for a stage-only playbook, 28-file allowlist, and manually invoked host installer. It has no managed target, Docker socket, or container lifecycle task. The current CLI and Semaphore services still have no persistent HIC, stage, playbook, or manifest mounts. The one-unit Homebridge trial did not enable those service mounts or install the other 27 paths. This draft does not grant HIA general permission to deploy; each exact installation remains separately authorized.
+HIA's `deploy-compose.yml` on `main` remains fail-closed. HIA PR #3 remains an open draft for stage-only bundling, a 28-file allowlist, and a manually invoked host installer. The live RC `tools` profile mounts the HIC source read-only, the stage root read-write, and the HIA draft playbook and manifest read-only. The source and manifest are pinned to HIC revision `1944f6277c355fb44ab61772a5fc92d86cb0d999`. The host helper installed only `platform/ansible` from that staged bundle; other mapped units remain unapplied. No Semaphore task, managed target, Docker socket, or container lifecycle capability was added. HIA's draft does not grant general deployment permission; each exact installation remains separately reviewed and authorized.
 
-Rotom Support (RS) owns Rotom operations, deployment procedures, authorization, and recovery. This proposal does not change RS authority or authorize changes to live services.
+Rotom Support (RS) owns Rotom operations, deployment procedures, authorization, and recovery. This proposal does not change RS authority or authorize changes to other live services.
