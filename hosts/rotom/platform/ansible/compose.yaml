@@ -23,6 +23,29 @@ services:
         read_only: true
         bind:
           create_host_path: false
+      - type: bind
+        source: /srv/rotom/hic-source
+        target: /work/hic
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/ansible/hic-stage
+        target: /work/stage
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/ai/projects/home-infrastructure-automation/playbooks/rotom/stage-compose-bundle.yml
+        target: /work/hia/stage-compose-bundle.yml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/ai/projects/home-infrastructure-automation/playbooks/rotom/compose-deployment-manifest.json
+        target: /work/hia/compose-deployment-manifest.json
+        read_only: true
+        bind:
+          create_host_path: false
     command: ["ansible", "--version"]
   ansible-pve:
     image: ghcr.io/ansible-community/community-ee-minimal@sha256:38cc13b57bd251b48290cd00354d62bb1a54cc15e8b91f060973445bc7c75821

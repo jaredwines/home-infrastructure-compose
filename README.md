@@ -10,7 +10,7 @@ The current operational checkout remains at `/srv/rotom/stacks`. Its tracked sta
 
 The current manual review checkout for this draft is `/home/jared/home-infrastructure-compose`. RS's 2026-12-29 access check recorded it as `jared`-owned, mode `0700`, and unreadable by the Ansible container UID `1100`; preserve its staged review work and do not use it as HIA's runtime source.
 
-A separate read-only runtime source checkout is only proposed at `/home/ai/projects/home-infrastructure-compose`. It does not exist or serve HIA today. Its source ref, ownership, retrieval method, refresh procedure, and read-only container bind remain unimplemented and require RS review before use.
+A separate read-only runtime source checkout is only proposed at `/srv/rotom/hic-source`. It does not exist or serve HIA today. The draft path is intended for an `ansible`-owned checkout, mounted read-only into the Ansible CLI container. Root-controlled setup, selected source ref, refresh procedure, and exact bind remain unimplemented and require RS review before use.
 
 ## Proposed source layout
 
