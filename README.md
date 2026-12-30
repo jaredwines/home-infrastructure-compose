@@ -8,7 +8,9 @@ This branch proposes a host-separated source layout. The proposal is not active 
 
 The current operational checkout remains at `/srv/rotom/stacks`. Its tracked stack paths are live deployment paths and must stay in place. Do not pull this branch into that checkout or merge it into `main` until RS documents and reviews a separate source checkout, exact path mapping, authorized writer, validation, and rollback.
 
-The isolated source checkout for this proposal is `/home/jared/home-infrastructure-compose`. It is separate from the live tree. That local path is a candidate source location and still needs to be recorded in the reviewed RS workflow before operational use.
+The current manual review checkout for this draft is `/home/jared/home-infrastructure-compose`. RS's 2026-12-29 access check recorded it as `jared`-owned, mode `0700`, and unreadable by the Ansible container UID `1100`; preserve its staged review work and do not use it as HIA's runtime source.
+
+A separate read-only runtime source checkout is only proposed at `/home/ai/projects/home-infrastructure-compose`. It does not exist or serve HIA today. Its source ref, ownership, retrieval method, refresh procedure, and read-only container bind remain unimplemented and require RS review before use.
 
 ## Proposed source layout
 
@@ -56,6 +58,6 @@ Record the source commit and destination state before applying a reviewed change
 
 ## Relationship to HIA and RS
 
-HIA's Compose deployment scaffold remains fail-closed. The current Ansible accounts have no documented write path to the root-owned Rotom deployment tree. HIA does not gain permission to deploy by the presence of this proposed layout.
+HIA's `deploy-compose.yml` remains fail-closed. HIA PR #3 is an open draft for a stage-only playbook: it proposes reading a future HIC source mount and writing one checksummed bundle to a separate staging mount. The current CLI and Semaphore services have neither mount and do not expose that playbook. It has no live destination write or container lifecycle task. The host-side installation helper is unimplemented. The 2026-12-30 RS preflight found that the `ansible` identity could write none of the 27 proposed destination parent directories and `jared` could write only 2. This draft layout does not grant HIA permission to deploy.
 
 Rotom Support (RS) owns Rotom operations, deployment procedures, authorization, and recovery. This proposal does not change RS authority or authorize changes to live services.
