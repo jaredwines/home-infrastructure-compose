@@ -14,7 +14,7 @@ A separate read-only runtime source checkout is only proposed at `/home/ai/proje
 
 ## Proposed source layout
 
-`text
+```text
 hosts/
 ├── rotom/
 │   ├── platform/
@@ -26,7 +26,7 @@ hosts/
 ├── gateway/
 ├── nas/
 └── steam-deck/
-`
+```
 
 Existing Rotom configuration files are preserved under their current service-domain and stack names beneath `hosts/rotom/`. The `pve/`, `gateway/`, `nas/`, and `steam-deck/` directories are placeholders; no application deployment destinations are established for those hosts.
 
