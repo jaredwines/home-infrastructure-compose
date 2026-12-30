@@ -1,7 +1,7 @@
-# Rotom Compose — Agent Instructions
+# Home Infrastructure Compose (HIC)
 
-Rotom Compose (RC) is the reviewed non-secret deployment configuration at `/srv/rotom/stacks`. The projects shortcut points to this same working tree.
+This branch is a proposal for a host-separated source tree. It is not the active deployment checkout.
 
-Resolve Rotom Support with `rs path` and follow `runbook/02-Docker-Services.md`, especially **Update Rotom Compose Configuration**, before RC changes. RS owns operational and recovery procedures. Inspect the target and live state; preserve service ownership, persistent data, secrets and existing permissions. Use the documented repository-owner context for RC Git operations.
+The current operational checkout remains `/srv/rotom/stacks` and is governed by the current Rotom Support (RS) procedure. Do not pull this branch into that path, merge it into `main`, or use it to apply configuration until RS documents and reviews the source checkout, path mappings, authorized writer, validation, rollback, and cutover.
 
-A configuration or Git change does not authorize a container lifecycle action. Apply only separately intended service actions and verify them under RS. This file grants no additional permissions or operational authority.
+HIC files are intended configuration only. This proposal does not grant Ansible write access or authorize a service lifecycle action. Continue to follow RS for Rotom and the applicable support project for every other host.
