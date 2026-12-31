@@ -8,6 +8,6 @@ Only `platform/ansible/compose.yaml` has been installed from the mapped source. 
 
 The manual review checkout at `/home/jared/home-infrastructure-compose` remains separate; preserve its staged review work. Rotom's runtime source checkout at `/srv/rotom/hic-source` is owned by `ansible:ansible` mode `0700`, clean, detached, and pinned to `1944f6277c355fb44ab61772a5fc92d86cb0d999`. It is not automatically refreshed.
 
-HIA PR #3 remains an open draft. Its exact stage playbook and 28-file manifest are mounted read-only from the HIA project checkout. The root-owned host helper is invoked separately under existing RS authorization; it validates exact source revision, unit, staged bytes, destination mapping, metadata, and Compose. The `platform/ansible` installation retained a rollback transaction recorded in RS.
+HIA `main` at `7af7a63cdefb6779cc2326ca14728cb9a43ba072` contains the stage-only workflow. Its exact stage playbook and 28-file manifest are mounted read-only from the HIA project checkout. The root-owned host helper is invoked separately under existing RS authorization; it validates exact source revision, unit, staged bytes, destination mapping, metadata, and Compose. The `platform/ansible` installation retained a rollback transaction recorded in RS.
 
 Follow RS for Rotom and the applicable support project for every other host.
